@@ -34,6 +34,39 @@ for a local Wan2.1 SCAIL-2 backend instead of a hosted API.
 | [finger-frame-effect-fal](https://github.com/blendi-remade/finger-frame-effect-fal) | Lucy 2.5 / FLUX.2 klein | fal API, your key, billed |
 | **ComfyUI-FingerWindow-Local (this repo)** | Wan2.1 SCAIL-2 (local) | Your own GPU, no API key |
 
+## Differences from finger-frame-effect-ai (the original)
+
+- **Local, no API key, no billing.** The original sends your clip to
+  Gemini Omni Flash per generation, billed per video, a few minutes each
+  time. This runs on your own GPU, nothing leaves your machine.
+- **Character reference, not a style prompt.** The original picks a
+  *style* via text prompt (3D animated movie, anime, claymation,
+  watercolor, or custom). This version does a full character-identity
+  swap from `HEAD.png` + `BODY.png` reference photos instead — any
+  character, photoreal or illustrated, not just a named style.
+- **Generates a cropped region, not the whole frame.** The original's
+  "true video model" regenerates the entire clip. This version's
+  `FingerWindowRegion` generates only the union of everywhere the window
+  travels across the clip plus the head — typically a fraction of the
+  full frame (see the tested example below) — then pastes that back.
+  Saves VRAM and generation time; the trade-off is it assumes a single
+  continuous take per clip.
+- **Head-drift auto-align.** Not present in the original. A local
+  character-swap model places the swapped head where *it* wants, not
+  pixel-matched to the real head, so `FingerWindowPaste`'s `auto_align`
+  measures and corrects that drift per frame.
+- **Rim-only refraction.** The base app's glass-bulge effect displaces
+  across the whole pane; this version's bevel only bends light in a
+  border strip near the window edge, keeping the center pixel-aligned
+  with the real footage underneath.
+
+## Tested on
+
+RTX 4090 24GB / 64GB system RAM. A ~25 second / 618-frame 1280×720
+driving clip: window visible on 585 of those frames, generation region
+~41% of the full frame, full render (9 chunked SCAIL-2 passes, 6 steps
+each) in ~14 minutes.
+
 ## How it works
 
 Same architecture as the rest of the family: the AI step does **not**
