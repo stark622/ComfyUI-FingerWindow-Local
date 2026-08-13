@@ -1,4 +1,4 @@
-# ComfyUI-FingerWindow-Local
+# ComfyUI-FingerWindow-Local-SCAIL2
 
 Two-hand finger-frame gesture → the quad your fingers form becomes a window
 into an AI character-swapped version of the **same footage**, generated
@@ -32,7 +32,7 @@ for a local Wan2.1 SCAIL-2 backend instead of a hosted API.
 | [finger-frame-effect-ai](https://github.com/sophiamyang/finger-frame-effect-ai) | Gemini Omni Flash | Google API, your key, billed |
 | [finger-frame-effect-lucy](https://github.com/sophiamyang/finger-frame-effect-lucy) | Decart Lucy 2.5 | Decart API, your key, billed |
 | [finger-frame-effect-fal](https://github.com/blendi-remade/finger-frame-effect-fal) | Lucy 2.5 / FLUX.2 klein | fal API, your key, billed |
-| **ComfyUI-FingerWindow-Local (this repo)** | Wan2.1 SCAIL-2 (local) | Your own GPU, no API key |
+| **ComfyUI-FingerWindow-Local-SCAIL2 (this repo)** | Wan2.1 SCAIL-2 (local) | Your own GPU, no API key |
 
 ## Differences from finger-frame-effect-ai (the original)
 
@@ -146,10 +146,15 @@ step instead of SCAIL-2.
 
 ## Install
 
+The node code lives in the `ComfyUI-FingerWindow-Local` subfolder of this
+repo — clone the repo somewhere, then copy just that subfolder into
+`custom_nodes` (cloning the whole repo directly into `custom_nodes`
+creates a double-nested folder that ComfyUI won't pick up):
+
 ```
-cd ComfyUI/custom_nodes
-git clone <this-repo-url> ComfyUI-FingerWindow-Local
-cd ComfyUI-FingerWindow-Local
+git clone https://github.com/stark622/ComfyUI-FingerWindow-Local-SCAIL2.git
+cp -r ComfyUI-FingerWindow-Local-SCAIL2/ComfyUI-FingerWindow-Local ComfyUI/custom_nodes/
+cd ComfyUI/custom_nodes/ComfyUI-FingerWindow-Local
 pip install -r requirements.txt
 ```
 
