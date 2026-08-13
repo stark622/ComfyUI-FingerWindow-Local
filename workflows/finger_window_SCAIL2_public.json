@@ -1,0 +1,4401 @@
+{
+  "id": "c64c9bf0-dd27-49fe-be78-e260fc7d1aa3",
+  "revision": 0,
+  "last_node_id": 9016,
+  "last_link_id": 428,
+  "nodes": [
+    {
+      "id": 144,
+      "type": "SetNode",
+      "pos": [
+        -1780,
+        -2910
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "title": "Set_input_video",
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "input_video"
+      },
+      "widgets_values": [
+        "input_video"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 38,
+      "type": "WanAnimatePlus VAELoader",
+      "pos": [
+        -2120,
+        -1260
+      ],
+      "size": [
+        420,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "compile_args",
+          "shape": 7,
+          "type": "WANCOMPILEARGS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vae",
+          "type": "WANVAE",
+          "slot_index": 0,
+          "links": [
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "wuwukaka/ComfyUI-WanAnimatePlus",
+        "ver": "2d956ebc86c83f40324a859a6f59e37f652e3e05",
+        "Node name for S&R": "WanAnimatePlus VAELoader"
+      },
+      "widgets_values": [
+        "wan_2.1_vae.safetensors",
+        "bf16",
+        false,
+        false
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 161,
+      "type": "SetNode",
+      "pos": [
+        -1670,
+        -1260
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "WANVAE",
+          "type": "WANVAE",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "title": "Set_VAE",
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "VAE"
+      },
+      "widgets_values": [
+        "VAE"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 51,
+      "type": "WanAnimatePlus BlockSwap",
+      "pos": [
+        -1170,
+        -1230
+      ],
+      "size": [
+        290,
+        210
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "blocks_to_swap",
+          "type": "INT",
+          "widget": {
+            "name": "blocks_to_swap"
+          },
+          "link": 385
+        }
+      ],
+      "outputs": [
+        {
+          "name": "block_swap_args",
+          "type": "BLOCKSWAPARGS",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "BlockSwap (blocks_to_swap авто)",
+      "properties": {
+        "aux_id": "wuwukaka/ComfyUI-WanAnimatePlus",
+        "ver": "2d956ebc86c83f40324a859a6f59e37f652e3e05",
+        "Node name for S&R": "WanAnimatePlus BlockSwap"
+      },
+      "widgets_values": [
+        25,
+        false,
+        false,
+        true,
+        0,
+        1,
+        false
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 48,
+      "type": "WanAnimatePlus SetLoRAs",
+      "pos": [
+        -860,
+        -1640
+      ],
+      "size": [
+        220,
+        50
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "WANVIDEOMODEL",
+          "link": 2
+        },
+        {
+          "name": "lora",
+          "shape": 7,
+          "type": "WANVIDLORA",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "WANVIDEOMODEL",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "wuwukaka/ComfyUI-WanAnimatePlus",
+        "ver": "2d956ebc86c83f40324a859a6f59e37f652e3e05",
+        "Node name for S&R": "WanAnimatePlus SetLoRAs"
+      },
+      "widgets_values": [],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 158,
+      "type": "GetNode",
+      "pos": [
+        -230,
+        -1230
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            406,
+            408,
+            416
+          ]
+        }
+      ],
+      "title": "Get_frame_count",
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+        "frame_count"
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 22,
+      "type": "WanAnimatePlus ModelLoader",
+      "pos": [
+        -2120,
+        -1640
+      ],
+      "size": [
+        610,
+        320
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "compile_args",
+          "shape": 7,
+          "type": "WANCOMPILEARGS",
+          "link": null
+        },
+        {
+          "name": "block_swap_args",
+          "shape": 7,
+          "type": "BLOCKSWAPARGS",
+          "link": null
+        },
+        {
+          "name": "lora",
+          "shape": 7,
+          "type": "WANVIDLORA",
+          "link": null
+        },
+        {
+          "name": "vram_management_args",
+          "shape": 7,
+          "type": "VRAM_MANAGEMENTARGS",
+          "link": null
+        },
+        {
+          "name": "extra_model",
+          "shape": 7,
+          "type": "VACEPATH",
+          "link": null
+        },
+        {
+          "name": "fantasytalking_model",
+          "shape": 7,
+          "type": "FANTASYTALKINGMODEL",
+          "link": null
+        },
+        {
+          "name": "multitalk_model",
+          "shape": 7,
+          "type": "MULTITALKMODEL",
+          "link": null
+        },
+        {
+          "name": "fantasyportrait_model",
+          "shape": 7,
+          "type": "FANTASYPORTRAITMODEL",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "WANVIDEOMODEL",
+          "slot_index": 0,
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "wuwukaka/ComfyUI-WanAnimatePlus",
+        "ver": "2d956ebc86c83f40324a859a6f59e37f652e3e05",
+        "Node name for S&R": "WanAnimatePlus ModelLoader"
+      },
+      "widgets_values": [
+        "wan2.1_14B_SCAIL_2_fp8_scaled.safetensors",
+        "fp16_fast",
+        "disabled",
+        "offload_device",
+        "sageattn",
+        "default"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 156,
+      "type": "GetNode",
+      "pos": [
+        -230,
+        -1280
+      ],
+      "size": [
+        210,
+        50
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            88
+          ]
+        }
+      ],
+      "title": "Get_height",
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+        "height"
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 153,
+      "type": "SetNode",
+      "pos": [
+        -1540,
+        -2740
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 42,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "link": 115
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "title": "Set_width",
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "width"
+      },
+      "widgets_values": [
+        "width"
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 186,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        1680,
+        -1820
+      ],
+      "size": [
+        1040,
+        340
+      ],
+      "flags": {},
+      "order": 65,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 38
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 39
+        },
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "frame_rate"
+          },
+          "link": 401
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine",
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "8e4d79471bf1952154768e8435a9300077b534fa"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "Wanimate",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 19,
+        "save_metadata": true,
+        "trim_to_audio": true,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": ""
+      }
+    },
+    {
+      "id": 1086,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        -2610,
+        -1090
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            77
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            84
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "sam3.1_multiplex_fp16.safetensors"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 171,
+      "type": "WanAnimatePlus LoraSelectMulti",
+      "pos": [
+        -1480,
+        -1640
+      ],
+      "size": [
+        590,
+        350
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prev_lora",
+          "shape": 7,
+          "type": "WANVIDLORA",
+          "link": null
+        },
+        {
+          "name": "blocks",
+          "shape": 7,
+          "type": "SELECTEDBLOCKS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lora",
+          "type": "WANVIDLORA",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "wuwukaka/ComfyUI-WanAnimatePlus",
+        "ver": "2d956ebc86c83f40324a859a6f59e37f652e3e05",
+        "Node name for S&R": "WanAnimatePlus LoraSelectMulti"
+      },
+      "widgets_values": [
+        "wan2.1_SCAIL_2_relight_lora_bf16.safetensors",
+        1,
+        "lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+        1,
+        "wan2.1_SCAIL_2_DPO_lora_bf16.safetensors",
+        1,
+        "none",
+        1,
+        "none",
+        1,
+        false,
+        false
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 3019,
+      "type": "PreviewImage",
+      "pos": [
+        -850,
+        -720
+      ],
+      "size": [
+        230,
+        370
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 175
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "DRIVING MASK fed to SCAIL",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.3",
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 1204,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -860,
+        -860
+      ],
+      "size": [
+        250,
+        110
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 84
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            85
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "person"
+      ]
+    },
+    {
+      "id": 7101,
+      "type": "ImpactCompare",
+      "pos": [
+        -950,
+        -2250
+      ],
+      "size": [
+        250,
+        100
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "a",
+          "type": "INT",
+          "link": 380
+        },
+        {
+          "name": "b",
+          "type": "INT",
+          "link": 381
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "slot_index": 0,
+          "links": [
+            382
+          ]
+        }
+      ],
+      "title": "длинный ролик? (кадров > 60)",
+      "properties": {
+        "Node name for S&R": "ImpactCompare",
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "8.28.2"
+      },
+      "widgets_values": [
+        "a > b"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 128,
+      "type": "SetNode",
+      "pos": [
+        -1600,
+        -2520
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "link": 392
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "Set_reference_image",
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "reference_image"
+      },
+      "widgets_values": [
+        "reference_image"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 133,
+      "type": "GetNode",
+      "pos": [
+        -1600,
+        -2570
+      ],
+      "size": [
+        210,
+        50
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12,
+            91
+          ]
+        }
+      ],
+      "title": "Get_reference_image",
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+        "reference_image"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 154,
+      "type": "SetNode",
+      "pos": [
+        -1540,
+        -2690
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "link": 116
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "title": "Set_height",
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "height"
+      },
+      "widgets_values": [
+        "height"
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 9010,
+      "type": "RMBG",
+      "pos": [
+        -950,
+        -3090
+      ],
+      "size": [
+        300,
+        300
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 395
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            396
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            397
+          ]
+        },
+        {
+          "name": "MASK_IMAGE",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "3.0.0",
+        "Node name for S&R": "RMBG"
+      },
+      "widgets_values": [
+        "RMBG-2.0",
+        1,
+        1024,
+        0,
+        0,
+        false,
+        true,
+        "Color",
+        "#000000"
+      ],
+      "color": "#222e40",
+      "bgcolor": "#364254"
+    },
+    {
+      "id": 9009,
+      "type": "RMBG",
+      "pos": [
+        -1310,
+        -3090
+      ],
+      "size": [
+        300,
+        300
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 391
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            392,
+            393
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            394
+          ]
+        },
+        {
+          "name": "MASK_IMAGE",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "3.0.0",
+        "Node name for S&R": "RMBG"
+      },
+      "widgets_values": [
+        "RMBG-2.0",
+        1,
+        1024,
+        0,
+        0,
+        false,
+        true,
+        "Color",
+        "#000000"
+      ],
+      "color": "#222e40",
+      "bgcolor": "#364254"
+    },
+    {
+      "id": 7002,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        -910,
+        -2700
+      ],
+      "size": [
+        300,
+        340
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 390
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 350
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 351
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            391
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "468fcc86f0b29e79a8510e8239eb15714d6747a6",
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "widgets_values": [
+        832,
+        480,
+        "lanczos",
+        "pad",
+        "0, 0, 0",
+        "center",
+        32,
+        "cpu"
+      ],
+      "color": "#332",
+      "bgcolor": "#553"
+    },
+    {
+      "id": 7004,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        -1260,
+        -2700
+      ],
+      "size": [
+        300,
+        340
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 398
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 353
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 354
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            399
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "468fcc86f0b29e79a8510e8239eb15714d6747a6",
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "widgets_values": [
+        832,
+        480,
+        "lanczos",
+        "pad",
+        "0, 0, 0",
+        "center",
+        32,
+        "cpu"
+      ],
+      "color": "#332",
+      "bgcolor": "#553"
+    },
+    {
+      "id": 7102,
+      "type": "INTConstant",
+      "pos": [
+        -1230,
+        -2250
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            381
+          ]
+        }
+      ],
+      "title": "порог кадров",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "1.4.7",
+        "Node name for S&R": "INTConstant"
+      },
+      "widgets_values": [
+        60
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 7105,
+      "type": "INTConstant",
+      "pos": [
+        -1230,
+        -2010
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            384
+          ]
+        }
+      ],
+      "title": "swap для коротких",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "1.4.7",
+        "Node name for S&R": "INTConstant"
+      },
+      "widgets_values": [
+        25
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 9008,
+      "type": "ImageCropByMaskAndResize",
+      "pos": [
+        -1200,
+        -580
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 388
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 389
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            390
+          ]
+        },
+        {
+          "name": "masks",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "name": "bbox",
+          "type": "BBOX",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "468fcc86f0b29e79a8510e8239eb15714d6747a6",
+        "Node name for S&R": "ImageCropByMaskAndResize"
+      },
+      "widgets_values": [
+        1280,
+        0,
+        0,
+        8192
+      ]
+    },
+    {
+      "id": 3001,
+      "type": "WanAnimatePlus SCAIL_2 Embeds",
+      "pos": [
+        -40,
+        -1570
+      ],
+      "size": [
+        400,
+        630
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae",
+          "type": "WANVAE",
+          "link": 90
+        },
+        {
+          "name": "clip_embeds",
+          "shape": 7,
+          "type": "WANVIDIMAGE_CLIPEMBEDS",
+          "link": 86
+        },
+        {
+          "name": "ref_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 91
+        },
+        {
+          "name": "bg_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "pose_images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 112
+        },
+        {
+          "name": "prefix_frames",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 376
+        },
+        {
+          "name": "prefix_mask",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 343
+        },
+        {
+          "name": "transition_video",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "pose_image_mask",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 174
+        },
+        {
+          "name": "reference_image_mask",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 95
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 87
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 88
+        },
+        {
+          "name": "num_frames",
+          "type": "INT",
+          "widget": {
+            "name": "num_frames"
+          },
+          "link": 411
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image_embeds",
+          "type": "WANVIDIMAGE_EMBEDS",
+          "slot_index": 0,
+          "links": [
+            96
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "wuwukaka/ComfyUI-WanAnimatePlus",
+        "ver": "1cec8a55e739f4ad1ba9fbc55a92f3b0a454dee3",
+        "Node name for S&R": "WanAnimatePlus SCAIL_2 Embeds"
+      },
+      "widgets_values": [
+        832,
+        480,
+        81,
+        81,
+        true,
+        1,
+        1,
+        true,
+        false,
+        "auto_drift",
+        "previous_matched_frame",
+        false,
+        false,
+        true,
+        true
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 27,
+      "type": "WanAnimatePlus Sampler",
+      "pos": [
+        900,
+        -1840
+      ],
+      "size": [
+        330,
+        930
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "WANVIDEOMODEL",
+          "link": 4
+        },
+        {
+          "name": "image_embeds",
+          "type": "WANVIDIMAGE_EMBEDS",
+          "link": 96
+        },
+        {
+          "name": "text_embeds",
+          "shape": 7,
+          "type": "WANVIDEOTEXTEMBEDS",
+          "link": 319
+        },
+        {
+          "name": "samples",
+          "shape": 7,
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "name": "feta_args",
+          "shape": 7,
+          "type": "FETAARGS",
+          "link": null
+        },
+        {
+          "name": "context_options",
+          "shape": 7,
+          "type": "WANVIDCONTEXT",
+          "link": null
+        },
+        {
+          "name": "cache_args",
+          "shape": 7,
+          "type": "CACHEARGS",
+          "link": null
+        },
+        {
+          "name": "flowedit_args",
+          "shape": 7,
+          "type": "FLOWEDITARGS",
+          "link": null
+        },
+        {
+          "name": "slg_args",
+          "shape": 7,
+          "type": "SLGARGS",
+          "link": null
+        },
+        {
+          "name": "loop_args",
+          "shape": 7,
+          "type": "LOOPARGS",
+          "link": null
+        },
+        {
+          "name": "experimental_args",
+          "shape": 7,
+          "type": "EXPERIMENTALARGS",
+          "link": null
+        },
+        {
+          "name": "sigmas",
+          "shape": 7,
+          "type": "SIGMAS",
+          "link": null
+        },
+        {
+          "name": "unianimate_poses",
+          "shape": 7,
+          "type": "UNIANIMATE_POSE",
+          "link": null
+        },
+        {
+          "name": "fantasytalking_embeds",
+          "shape": 7,
+          "type": "FANTASYTALKING_EMBEDS",
+          "link": null
+        },
+        {
+          "name": "uni3c_embeds",
+          "shape": 7,
+          "type": "UNI3C_EMBEDS",
+          "link": null
+        },
+        {
+          "name": "multitalk_embeds",
+          "shape": 7,
+          "type": "MULTITALK_EMBEDS",
+          "link": null
+        },
+        {
+          "name": "freeinit_args",
+          "shape": 7,
+          "type": "FREEINITARGS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "denoised_samples",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "aux_id": "wuwukaka/ComfyUI-WanAnimatePlus",
+        "ver": "2d956ebc86c83f40324a859a6f59e37f652e3e05",
+        "Node name for S&R": "WanAnimatePlus Sampler"
+      },
+      "widgets_values": [
+        6,
+        1,
+        5,
+        0,
+        "fixed",
+        true,
+        "dpm++_sde",
+        0,
+        1,
+        "",
+        "comfy",
+        0,
+        -1,
+        false,
+        "cfg",
+        0.5,
+        0,
+        50,
+        4,
+        4.5,
+        4,
+        1.25,
+        4.5,
+        4
+      ]
+    },
+    {
+      "id": 180,
+      "type": "GetImageSizeAndCount",
+      "pos": [
+        -1590,
+        -2940
+      ],
+      "size": [
+        200,
+        90
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            419,
+            420,
+            422,
+            425
+          ]
+        },
+        {
+          "label": "1280 width",
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "label": "720 height",
+          "name": "height",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "label": "779 count",
+          "name": "count",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "bb205d809b467307b8ec3bb1a22680a4873187f8",
+        "Node name for S&R": "GetImageSizeAndCount"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 148,
+      "type": "SetNode",
+      "pos": [
+        -1780,
+        -2770
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "title": "Set_input_audio",
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "input_audio"
+      },
+      "widgets_values": [
+        "input_audio"
+      ]
+    },
+    {
+      "id": 157,
+      "type": "SetNode",
+      "pos": [
+        -1780,
+        -2840
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "title": "Set_frame_count",
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "frame_count"
+      },
+      "widgets_values": [
+        "frame_count"
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 187,
+      "type": "PreviewImage",
+      "pos": [
+        -1790,
+        -2340
+      ],
+      "size": [
+        400,
+        280
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 393
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.63",
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 163,
+      "type": "GetNode",
+      "pos": [
+        -190,
+        -1550
+      ],
+      "size": [
+        210,
+        40
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "WANVAE",
+          "type": "WANVAE",
+          "links": [
+            90
+          ]
+        }
+      ],
+      "title": "Get_VAE",
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+        "VAE"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 70,
+      "type": "WanAnimatePlus ClipVisionEncode",
+      "pos": [
+        -570,
+        -1230
+      ],
+      "size": [
+        290,
+        270
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_vision",
+          "type": "CLIP_VISION",
+          "link": 7
+        },
+        {
+          "name": "image_1",
+          "type": "IMAGE",
+          "link": 12
+        },
+        {
+          "name": "image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "negative_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image_embeds",
+          "type": "WANVIDIMAGE_CLIPEMBEDS",
+          "links": [
+            86
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "wuwukaka/ComfyUI-WanAnimatePlus",
+        "ver": "2d956ebc86c83f40324a859a6f59e37f652e3e05",
+        "Node name for S&R": "WanAnimatePlus ClipVisionEncode"
+      },
+      "widgets_values": [
+        1,
+        1,
+        "disabled",
+        "average",
+        true,
+        0,
+        0.5
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 155,
+      "type": "GetNode",
+      "pos": [
+        -220,
+        -1320
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            87
+          ]
+        }
+      ],
+      "title": "Get_width",
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+        "width"
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 8003,
+      "type": "RMBG",
+      "pos": [
+        -2580,
+        -830
+      ],
+      "size": [
+        300,
+        300
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 399
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            376,
+            377
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": [
+            374
+          ]
+        },
+        {
+          "name": "MASK_IMAGE",
+          "type": "IMAGE",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "PREFIX refs -> matte + cut on black",
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "3.0.0",
+        "Node name for S&R": "RMBG"
+      },
+      "widgets_values": [
+        "RMBG-2.0",
+        1,
+        1024,
+        0,
+        0,
+        false,
+        true,
+        "Color",
+        "#000000"
+      ],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 8004,
+      "type": "RoundMask",
+      "pos": [
+        -2550,
+        -440
+      ],
+      "size": [
+        230,
+        30
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 374
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            378
+          ]
+        }
+      ],
+      "title": "PREFIX mask -> binary",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "1.4.7",
+        "Node name for S&R": "RoundMask"
+      },
+      "widgets_values": [],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 6008,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        -2120,
+        -510
+      ],
+      "size": [
+        270,
+        150
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 377
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 340
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 378
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            343
+          ]
+        }
+      ],
+      "title": "PREFIX colored mask (blue/black)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.3",
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        0,
+        0,
+        false
+      ]
+    },
+    {
+      "id": 1085,
+      "type": "SAM3_VideoTrack",
+      "pos": [
+        -2120,
+        -810
+      ],
+      "size": [
+        280,
+        180
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 113
+        },
+        {
+          "label": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 77
+        },
+        {
+          "label": "initial_mask",
+          "name": "initial_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "label": "conditioning",
+          "name": "conditioning",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 85
+        }
+      ],
+      "outputs": [
+        {
+          "name": "track_data",
+          "type": "SAM3_TRACK_DATA",
+          "links": [
+            79
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "SAM3_VideoTrack"
+      },
+      "widgets_values": [
+        0.5,
+        1,
+        1
+      ]
+    },
+    {
+      "id": 1155,
+      "type": "PrimitiveNode",
+      "pos": [
+        -1830,
+        -440
+      ],
+      "size": [
+        210,
+        80
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "replacement_mode"
+          },
+          "links": [
+            80
+          ]
+        }
+      ],
+      "title": "replacement_mode",
+      "properties": {
+        "Run widget replace on values": false
+      },
+      "widgets_values": [
+        true
+      ]
+    },
+    {
+      "id": 8002,
+      "type": "RoundMask",
+      "pos": [
+        -1500,
+        -400
+      ],
+      "size": [
+        230,
+        30
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 394
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            371
+          ]
+        }
+      ],
+      "title": "BODY ref mask -> binary",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "1.4.7",
+        "Node name for S&R": "RoundMask"
+      },
+      "widgets_values": [],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 8001,
+      "type": "RMBG",
+      "pos": [
+        -1550,
+        -830
+      ],
+      "size": [
+        300,
+        300
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 387
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            388
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": [
+            389
+          ]
+        },
+        {
+          "name": "MASK_IMAGE",
+          "type": "IMAGE",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "BODY ref -> matte + cut on black",
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "3.0.0",
+        "Node name for S&R": "RMBG"
+      },
+      "widgets_values": [
+        "RMBG-2.0",
+        1,
+        1024,
+        0,
+        0,
+        false,
+        true,
+        "Color",
+        "#000000"
+      ],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 1104,
+      "type": "SCAIL2ColoredMask",
+      "pos": [
+        -1190,
+        -840
+      ],
+      "size": [
+        280,
+        180
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "driving_track_data",
+          "type": "SAM3_TRACK_DATA",
+          "link": 79
+        },
+        {
+          "name": "ref_track_data",
+          "shape": 7,
+          "type": "SAM3_TRACK_DATA,MASK",
+          "link": 371
+        },
+        {
+          "name": "replacement_mode",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "replacement_mode"
+          },
+          "link": 80
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pose_video_mask",
+          "type": "IMAGE",
+          "links": [
+            174,
+            175
+          ]
+        },
+        {
+          "name": "reference_image_mask",
+          "type": "IMAGE",
+          "links": [
+            95
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "SCAIL2ColoredMask"
+      },
+      "widgets_values": [
+        "",
+        "left_to_right",
+        true
+      ]
+    },
+    {
+      "id": 71,
+      "type": "CLIPVisionLoader",
+      "pos": [
+        -2120,
+        -1070
+      ],
+      "size": [
+        270,
+        60
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP_VISION",
+          "type": "CLIP_VISION",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.59",
+        "Node name for S&R": "CLIPVisionLoader"
+      },
+      "widgets_values": [
+        "clip_vision_h.safetensors"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 50,
+      "type": "WanAnimatePlus SetBlockSwap",
+      "pos": [
+        -870,
+        -1530
+      ],
+      "size": [
+        260,
+        50
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "WANVIDEOMODEL",
+          "link": 3
+        },
+        {
+          "name": "block_swap_args",
+          "shape": 7,
+          "type": "BLOCKSWAPARGS",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "WANVIDEOMODEL",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "wuwukaka/ComfyUI-WanAnimatePlus",
+        "ver": "2d956ebc86c83f40324a859a6f59e37f652e3e05",
+        "Node name for S&R": "WanAnimatePlus SetBlockSwap"
+      },
+      "widgets_values": [],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 28,
+      "type": "WanAnimatePlus Decode",
+      "pos": [
+        -190,
+        -2520
+      ],
+      "size": [
+        290,
+        200
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae",
+          "type": "WANVAE",
+          "link": 21
+        },
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            415
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "wuwukaka/ComfyUI-WanAnimatePlus",
+        "ver": "2d956ebc86c83f40324a859a6f59e37f652e3e05",
+        "Node name for S&R": "WanAnimatePlus Decode"
+      },
+      "widgets_values": [
+        true,
+        272,
+        272,
+        144,
+        128,
+        "default"
+      ]
+    },
+    {
+      "id": 9016,
+      "type": "ImageFromBatch",
+      "pos": [
+        140,
+        -2520
+      ],
+      "size": [
+        300,
+        110
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 415
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": 416
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            413,
+            423
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.3",
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "widgets_values": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 9011,
+      "type": "ImageCropByMaskAndResize",
+      "pos": [
+        470,
+        -2510
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 396
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 397
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            398
+          ]
+        },
+        {
+          "name": "masks",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "name": "bbox",
+          "type": "BBOX",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "468fcc86f0b29e79a8510e8239eb15714d6747a6",
+        "Node name for S&R": "ImageCropByMaskAndResize"
+      },
+      "widgets_values": [
+        1280,
+        0,
+        0,
+        8192
+      ]
+    },
+    {
+      "id": 4001,
+      "type": "EmptyImage",
+      "pos": [
+        840,
+        -2520
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 176
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 177
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            340
+          ]
+        }
+      ],
+      "title": "BLUE = character (palette[0])",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.3",
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        512,
+        512,
+        1,
+        255
+      ]
+    },
+    {
+      "id": 9012,
+      "type": "VHS_VideoInfoLoaded",
+      "pos": [
+        820,
+        -2060
+      ],
+      "size": [
+        280,
+        120
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "link": 400
+        }
+      ],
+      "outputs": [
+        {
+          "name": "fps🟦",
+          "type": "FLOAT",
+          "links": [
+            401
+          ]
+        },
+        {
+          "name": "frame_count🟦",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "duration🟦",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "width🟦",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height🟦",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_VideoInfoLoaded",
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "8e4d79471bf1952154768e8435a9300077b534fa"
+      },
+      "widgets_values": {}
+    },
+    {
+      "id": 7103,
+      "type": "INTConstant",
+      "pos": [
+        -1230,
+        -2130
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            383
+          ]
+        }
+      ],
+      "title": "swap для длинных",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "1.4.7",
+        "Node name for S&R": "INTConstant"
+      },
+      "widgets_values": [
+        32
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 9014,
+      "type": "ImpactCompare",
+      "pos": [
+        -510,
+        -2830
+      ],
+      "size": [
+        240,
+        80
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "a",
+          "type": "INT",
+          "link": 406
+        },
+        {
+          "name": "b",
+          "type": "INT",
+          "link": 407
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            410
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImpactCompare",
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "8.28.2"
+      },
+      "widgets_values": [
+        "a > b"
+      ]
+    },
+    {
+      "id": 9015,
+      "type": "ImpactConditionalBranch",
+      "pos": [
+        -530,
+        -3090
+      ],
+      "size": [
+        240,
+        100
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "tt_value",
+          "type": "INT",
+          "link": 408
+        },
+        {
+          "name": "ff_value",
+          "type": "INT",
+          "link": 409
+        },
+        {
+          "name": "cond",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "cond"
+          },
+          "link": 410
+        }
+      ],
+      "outputs": [
+        {
+          "label": "INT",
+          "name": "*",
+          "type": "INT",
+          "links": [
+            380,
+            411
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImpactConditionalBranch",
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "8.28.2"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": 7104,
+      "type": "ImpactConditionalBranch",
+      "pos": [
+        -950,
+        -2100
+      ],
+      "size": [
+        320,
+        90
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "tt_value",
+          "type": "INT",
+          "link": 383
+        },
+        {
+          "name": "ff_value",
+          "type": "INT",
+          "link": 384
+        },
+        {
+          "name": "cond",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "cond"
+          },
+          "link": 382
+        }
+      ],
+      "outputs": [
+        {
+          "label": "INT",
+          "name": "*",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            385
+          ]
+        }
+      ],
+      "title": "blocks_to_swap: длинный 32 / короткий 25",
+      "properties": {
+        "Node name for S&R": "ImpactConditionalBranch",
+        "cnr_id": "comfyui-impact-pack",
+        "ver": "8.28.2"
+      },
+      "widgets_values": [
+        false
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 9013,
+      "type": "INTConstant",
+      "pos": [
+        -500,
+        -2590
+      ],
+      "size": [
+        240,
+        60
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "links": [
+            407,
+            409
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "468fcc86f0b29e79a8510e8239eb15714d6747a6",
+        "Node name for S&R": "INTConstant"
+      },
+      "widgets_values": [
+        81
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 500,
+      "type": "FingerWindowTrack",
+      "pos": [
+        -550,
+        -820
+      ],
+      "size": [
+        400,
+        340
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 419
+        }
+      ],
+      "outputs": [
+        {
+          "name": "track",
+          "type": "FINGERWINDOW_TRACK",
+          "slot_index": 0,
+          "links": [
+            421,
+            427
+          ]
+        },
+        {
+          "name": "detected",
+          "type": "INT",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "1. Track finger frame",
+      "properties": {
+        "Node name for S&R": "FingerWindowTrack",
+        "cnr_id": "ComfyUI-FingerWindow"
+      },
+      "widgets_values": [
+        0.3,
+        0.3,
+        25,
+        0.35,
+        0.85,
+        0.75,
+        0.2,
+        0.005,
+        0.0005,
+        0.12,
+        0.05
+      ]
+    },
+    {
+      "id": 501,
+      "type": "FingerWindowRegion",
+      "pos": [
+        -100,
+        -820
+      ],
+      "size": [
+        430,
+        290
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 420
+        },
+        {
+          "name": "track",
+          "type": "FINGERWINDOW_TRACK",
+          "link": 421
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            112,
+            113
+          ]
+        },
+        {
+          "name": "region",
+          "type": "FINGERWINDOW_REGION",
+          "slot_index": 1,
+          "links": [
+            424
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "slot_index": 2,
+          "links": [
+            115,
+            176,
+            350,
+            353
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "slot_index": 3,
+          "links": [
+            116,
+            177,
+            351,
+            354
+          ]
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "slot_index": 4,
+          "links": []
+        }
+      ],
+      "title": "2. Crop only what the window can ever show",
+      "properties": {
+        "Node name for S&R": "FingerWindowRegion",
+        "cnr_id": "ComfyUI-FingerWindow"
+      },
+      "widgets_values": [
+        "union_quads_plus_face",
+        0.15,
+        399360,
+        1.5,
+        32,
+        2,
+        12
+      ]
+    },
+    {
+      "id": 502,
+      "type": "FingerWindowPaste",
+      "pos": [
+        -150,
+        -2240
+      ],
+      "size": [
+        400,
+        130
+      ],
+      "flags": {},
+      "order": 62,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "original_images",
+          "type": "IMAGE",
+          "link": 422
+        },
+        {
+          "name": "generated_images",
+          "type": "IMAGE",
+          "link": 423
+        },
+        {
+          "name": "region",
+          "type": "FINGERWINDOW_REGION",
+          "link": 424
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            426
+          ]
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "3. Swapped crop -> full frame (screen-aligned)",
+      "properties": {
+        "Node name for S&R": "FingerWindowPaste",
+        "cnr_id": "ComfyUI-FingerWindow"
+      },
+      "widgets_values": [
+        0,
+        true
+      ]
+    },
+    {
+      "id": 503,
+      "type": "FingerWindowComposite",
+      "pos": [
+        300,
+        -2240
+      ],
+      "size": [
+        420,
+        300
+      ],
+      "flags": {},
+      "order": 63,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "original_images",
+          "type": "IMAGE",
+          "link": 425
+        },
+        {
+          "name": "stylized_images",
+          "type": "IMAGE",
+          "link": 426
+        },
+        {
+          "name": "track",
+          "type": "FINGERWINDOW_TRACK",
+          "link": 427
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            428
+          ]
+        }
+      ],
+      "title": "4. Reveal through the finger quad",
+      "properties": {
+        "Node name for S&R": "FingerWindowComposite",
+        "cnr_id": "ComfyUI-FingerWindow"
+      },
+      "widgets_values": [
+        3,
+        6,
+        12,
+        8,
+        1.5,
+        0
+      ]
+    },
+    {
+      "id": 5032,
+      "type": "WanAnimatePlus TextEncodeCached",
+      "pos": [
+        380,
+        -1540
+      ],
+      "size": [
+        490,
+        370
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "extender_args",
+          "shape": 7,
+          "type": "WANVIDEOPROMPTEXTENDER_ARGS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text_embeds",
+          "type": "WANVIDEOTEXTEMBEDS",
+          "links": [
+            319
+          ]
+        },
+        {
+          "name": "negative_text_embeds",
+          "type": "WANVIDEOTEXTEMBEDS",
+          "links": []
+        },
+        {
+          "name": "positive_prompt",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "aux_id": "wuwukaka/ComfyUI-WanAnimatePlus",
+        "ver": "2d956ebc86c83f40324a859a6f59e37f652e3e05",
+        "Node name for S&R": "WanAnimatePlus TextEncodeCached"
+      },
+      "widgets_values": [
+        "nsfw_wan_umt5-xxl_bf16.safetensors",
+        "fp32",
+        "anime style",
+        "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走，多余物体",
+        "disabled",
+        true,
+        "gpu"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 63,
+      "type": "VHS_LoadVideo",
+      "pos": [
+        -2180,
+        -3090
+      ],
+      "size": [
+        320,
+        310
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": [
+            19
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            18
+          ]
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": [
+            400
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_LoadVideo",
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "8e4d79471bf1952154768e8435a9300077b534fa"
+      },
+      "widgets_values": {
+        "video": "input_video.mp4",
+        "force_rate": 0,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "AnimateDiff",
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "input_video.mp4",
+            "type": "input",
+            "format": "video/mp4",
+            "force_rate": 0,
+            "frame_load_cap": 0,
+            "skip_first_frames": 0,
+            "select_every_nth": 1
+          }
+        }
+      }
+    },
+    {
+      "id": 57,
+      "type": "LoadImage",
+      "pos": [
+        -2620,
+        -2380
+      ],
+      "size": [
+        300,
+        340
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            395
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "HEAD",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.57",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "HEAD.png",
+        "image"
+      ]
+    },
+    {
+      "id": 241,
+      "type": "LoadImage",
+      "pos": [
+        -2970,
+        -2370
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            387
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "BODY",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.25.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "BODY.png",
+        "image"
+      ]
+    },
+    {
+      "id": 3011,
+      "type": "PreviewImage",
+      "pos": [
+        1250,
+        -1370
+      ],
+      "size": [
+        380,
+        420
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 413
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "RAW SCAIL output = финал",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.3",
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 42,
+      "type": "GetImageSizeAndCount",
+      "pos": [
+        1250,
+        -1540
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 64,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 428
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            38
+          ]
+        },
+        {
+          "label": "1280 width",
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "label": "720 height",
+          "name": "height",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "label": "668 count",
+          "name": "count",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "36f6fdd7d4c393675ac622bd300ef667ee65d8b8",
+        "Node name for S&R": "GetImageSizeAndCount"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 162,
+      "type": "GetNode",
+      "pos": [
+        1300,
+        -1620
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 19,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "WANVAE",
+          "type": "WANVAE",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "Get_VAE",
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+        "VAE"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 149,
+      "type": "GetNode",
+      "pos": [
+        1290,
+        -1790
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 20,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            39
+          ]
+        }
+      ],
+      "title": "Get_input_audio",
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+        "input_audio"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      27,
+      0,
+      28,
+      1,
+      "LATENT"
+    ],
+    [
+      2,
+      22,
+      0,
+      48,
+      0,
+      "WANVIDEOMODEL"
+    ],
+    [
+      3,
+      48,
+      0,
+      50,
+      0,
+      "WANVIDEOMODEL"
+    ],
+    [
+      4,
+      50,
+      0,
+      27,
+      0,
+      "WANVIDEOMODEL"
+    ],
+    [
+      5,
+      51,
+      0,
+      50,
+      1,
+      "BLOCKSWAPARGS"
+    ],
+    [
+      7,
+      71,
+      0,
+      70,
+      0,
+      "CLIP_VISION"
+    ],
+    [
+      12,
+      133,
+      0,
+      70,
+      1,
+      "IMAGE"
+    ],
+    [
+      15,
+      63,
+      0,
+      144,
+      0,
+      "*"
+    ],
+    [
+      18,
+      63,
+      2,
+      148,
+      0,
+      "*"
+    ],
+    [
+      19,
+      63,
+      1,
+      157,
+      0,
+      "*"
+    ],
+    [
+      20,
+      38,
+      0,
+      161,
+      0,
+      "*"
+    ],
+    [
+      21,
+      162,
+      0,
+      28,
+      0,
+      "WANVAE"
+    ],
+    [
+      23,
+      171,
+      0,
+      48,
+      1,
+      "WANVIDLORA"
+    ],
+    [
+      26,
+      144,
+      0,
+      180,
+      0,
+      "IMAGE"
+    ],
+    [
+      38,
+      42,
+      0,
+      186,
+      0,
+      "IMAGE"
+    ],
+    [
+      39,
+      149,
+      0,
+      186,
+      1,
+      "AUDIO"
+    ],
+    [
+      77,
+      1086,
+      0,
+      1085,
+      1,
+      "MODEL"
+    ],
+    [
+      79,
+      1085,
+      0,
+      1104,
+      0,
+      "SAM3_TRACK_DATA"
+    ],
+    [
+      80,
+      1155,
+      0,
+      1104,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      84,
+      1086,
+      1,
+      1204,
+      0,
+      "CLIP"
+    ],
+    [
+      85,
+      1204,
+      0,
+      1085,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      86,
+      70,
+      0,
+      3001,
+      1,
+      "WANVIDIMAGE_CLIPEMBEDS"
+    ],
+    [
+      87,
+      155,
+      0,
+      3001,
+      10,
+      "INT"
+    ],
+    [
+      88,
+      156,
+      0,
+      3001,
+      11,
+      "INT"
+    ],
+    [
+      90,
+      163,
+      0,
+      3001,
+      0,
+      "WANVAE"
+    ],
+    [
+      91,
+      133,
+      0,
+      3001,
+      2,
+      "IMAGE"
+    ],
+    [
+      95,
+      1104,
+      1,
+      3001,
+      9,
+      "IMAGE"
+    ],
+    [
+      96,
+      3001,
+      0,
+      27,
+      1,
+      "WANVIDIMAGE_EMBEDS"
+    ],
+    [
+      112,
+      501,
+      0,
+      3001,
+      4,
+      "IMAGE"
+    ],
+    [
+      113,
+      501,
+      0,
+      1085,
+      0,
+      "IMAGE"
+    ],
+    [
+      115,
+      501,
+      2,
+      153,
+      0,
+      "INT"
+    ],
+    [
+      116,
+      501,
+      3,
+      154,
+      0,
+      "INT"
+    ],
+    [
+      174,
+      1104,
+      0,
+      3001,
+      8,
+      "IMAGE"
+    ],
+    [
+      175,
+      1104,
+      0,
+      3019,
+      0,
+      "IMAGE"
+    ],
+    [
+      176,
+      501,
+      2,
+      4001,
+      0,
+      "INT"
+    ],
+    [
+      177,
+      501,
+      3,
+      4001,
+      1,
+      "INT"
+    ],
+    [
+      319,
+      5032,
+      0,
+      27,
+      2,
+      "WANVIDEOTEXTEMBEDS"
+    ],
+    [
+      340,
+      4001,
+      0,
+      6008,
+      1,
+      "IMAGE"
+    ],
+    [
+      343,
+      6008,
+      0,
+      3001,
+      6,
+      "IMAGE"
+    ],
+    [
+      350,
+      501,
+      2,
+      7002,
+      2,
+      "INT"
+    ],
+    [
+      351,
+      501,
+      3,
+      7002,
+      3,
+      "INT"
+    ],
+    [
+      353,
+      501,
+      2,
+      7004,
+      2,
+      "INT"
+    ],
+    [
+      354,
+      501,
+      3,
+      7004,
+      3,
+      "INT"
+    ],
+    [
+      371,
+      8002,
+      0,
+      1104,
+      1,
+      "MASK"
+    ],
+    [
+      374,
+      8003,
+      1,
+      8004,
+      0,
+      "MASK"
+    ],
+    [
+      376,
+      8003,
+      0,
+      3001,
+      5,
+      "IMAGE"
+    ],
+    [
+      377,
+      8003,
+      0,
+      6008,
+      0,
+      "IMAGE"
+    ],
+    [
+      378,
+      8004,
+      0,
+      6008,
+      2,
+      "MASK"
+    ],
+    [
+      380,
+      9015,
+      0,
+      7101,
+      0,
+      "INT"
+    ],
+    [
+      381,
+      7102,
+      0,
+      7101,
+      1,
+      "INT"
+    ],
+    [
+      382,
+      7101,
+      0,
+      7104,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      383,
+      7103,
+      0,
+      7104,
+      0,
+      "INT"
+    ],
+    [
+      384,
+      7105,
+      0,
+      7104,
+      1,
+      "INT"
+    ],
+    [
+      385,
+      7104,
+      0,
+      51,
+      0,
+      "INT"
+    ],
+    [
+      387,
+      241,
+      0,
+      8001,
+      0,
+      "IMAGE"
+    ],
+    [
+      388,
+      8001,
+      0,
+      9008,
+      0,
+      "IMAGE"
+    ],
+    [
+      389,
+      8001,
+      1,
+      9008,
+      1,
+      "MASK"
+    ],
+    [
+      390,
+      9008,
+      0,
+      7002,
+      0,
+      "IMAGE"
+    ],
+    [
+      391,
+      7002,
+      0,
+      9009,
+      0,
+      "IMAGE"
+    ],
+    [
+      392,
+      9009,
+      0,
+      128,
+      0,
+      "IMAGE"
+    ],
+    [
+      393,
+      9009,
+      0,
+      187,
+      0,
+      "IMAGE"
+    ],
+    [
+      394,
+      9009,
+      1,
+      8002,
+      0,
+      "MASK"
+    ],
+    [
+      395,
+      57,
+      0,
+      9010,
+      0,
+      "IMAGE"
+    ],
+    [
+      396,
+      9010,
+      0,
+      9011,
+      0,
+      "IMAGE"
+    ],
+    [
+      397,
+      9010,
+      1,
+      9011,
+      1,
+      "MASK"
+    ],
+    [
+      398,
+      9011,
+      0,
+      7004,
+      0,
+      "IMAGE"
+    ],
+    [
+      399,
+      7004,
+      0,
+      8003,
+      0,
+      "IMAGE"
+    ],
+    [
+      400,
+      63,
+      3,
+      9012,
+      0,
+      "VHS_VIDEOINFO"
+    ],
+    [
+      401,
+      9012,
+      0,
+      186,
+      4,
+      "FLOAT"
+    ],
+    [
+      406,
+      158,
+      0,
+      9014,
+      0,
+      "INT"
+    ],
+    [
+      407,
+      9013,
+      0,
+      9014,
+      1,
+      "INT"
+    ],
+    [
+      408,
+      158,
+      0,
+      9015,
+      0,
+      "INT"
+    ],
+    [
+      409,
+      9013,
+      0,
+      9015,
+      1,
+      "INT"
+    ],
+    [
+      410,
+      9014,
+      0,
+      9015,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      411,
+      9015,
+      0,
+      3001,
+      12,
+      "INT"
+    ],
+    [
+      413,
+      9016,
+      0,
+      3011,
+      0,
+      "IMAGE"
+    ],
+    [
+      415,
+      28,
+      0,
+      9016,
+      0,
+      "IMAGE"
+    ],
+    [
+      416,
+      158,
+      0,
+      9016,
+      1,
+      "INT"
+    ],
+    [
+      419,
+      180,
+      0,
+      500,
+      0,
+      "IMAGE"
+    ],
+    [
+      420,
+      180,
+      0,
+      501,
+      0,
+      "IMAGE"
+    ],
+    [
+      421,
+      500,
+      0,
+      501,
+      1,
+      "FINGERWINDOW_TRACK"
+    ],
+    [
+      422,
+      180,
+      0,
+      502,
+      0,
+      "IMAGE"
+    ],
+    [
+      423,
+      9016,
+      0,
+      502,
+      1,
+      "IMAGE"
+    ],
+    [
+      424,
+      501,
+      1,
+      502,
+      2,
+      "FINGERWINDOW_REGION"
+    ],
+    [
+      425,
+      180,
+      0,
+      503,
+      0,
+      "IMAGE"
+    ],
+    [
+      426,
+      502,
+      0,
+      503,
+      1,
+      "IMAGE"
+    ],
+    [
+      427,
+      500,
+      0,
+      503,
+      2,
+      "FINGERWINDOW_TRACK"
+    ],
+    [
+      428,
+      503,
+      0,
+      42,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Reference Image",
+      "bounding": [
+        -2630,
+        -2470,
+        1260,
+        550
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Preprocessing",
+      "bounding": [
+        -1360,
+        -3200,
+        1120,
+        1290
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Models",
+      "bounding": [
+        -2630,
+        -1910,
+        2030,
+        970
+      ],
+      "color": "#88A",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "Load video",
+      "bounding": [
+        -2630,
+        -3200,
+        1260,
+        730
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "Character replacement",
+      "bounding": [
+        -590,
+        -1910,
+        2230,
+        970
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "output",
+      "bounding": [
+        1650,
+        -1910,
+        1100,
+        970
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 80,
+      "title": "SCAIL-2 masks (SAM3)",
+      "bounding": [
+        -2630,
+        -930,
+        2030,
+        590
+      ],
+      "color": "#8AA",
+      "flags": {}
+    },
+    {
+      "id": 86,
+      "title": "math",
+      "bounding": [
+        -230,
+        -2600,
+        1350,
+        690
+      ],
+      "color": "#88A",
+      "flags": {}
+    },
+    {
+      "id": 99,
+      "title": "FINGER WINDOW",
+      "bounding": [
+        -600,
+        -920,
+        950,
+        460
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "frontendVersion": "1.45.21",
+    "node_versions": {
+      "ComfyUI-WanVideoWrapper": "5a2383621a05825d0d0437781afcb8552d9590fd",
+      "ComfyUI-KJNodes": "a5bd3c86c8ed6b83c55c2d0e7a59515b15a0137f",
+      "ComfyUI-VideoHelperSuite": "0a75c7958fe320efcb052f1d9f8451fd20c730a8"
+    },
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "workflowRendererVersion": "LG",
+    "ds": {
+      "scale": 0.5561489801181988,
+      "offset": [
+        3216.902078875481,
+        3338.8804314613903
+      ]
+    }
+  },
+  "version": 0.4
+}

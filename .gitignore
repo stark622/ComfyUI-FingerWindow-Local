@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+ComfyUI-FingerWindow-Local/models/*.task
+ComfyUI-FingerWindow-Local/models/*.tflite
