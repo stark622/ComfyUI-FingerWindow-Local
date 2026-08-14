@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/a7fa4d74-1536-4e29-9fa7-d2fbf66838f9
+
 # ComfyUI-FingerWindow-Local-SCAIL2
 
 Two-hand finger-frame gesture → the quad your fingers form becomes a window
