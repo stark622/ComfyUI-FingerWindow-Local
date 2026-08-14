@@ -200,4 +200,6 @@ resolution — a safe, known-good input format for the workflow. Requires
 
 ## License
 
-Not yet specified.
+MIT — see [LICENSE](LICENSE). Copyright notice (and with it, authorship)
+must be kept in copies/forks; beyond that, do what you want with it,
+including selling.
