@@ -67,6 +67,13 @@ driving clip: window visible on 585 of those frames, generation region
 ~41% of the full frame, full render (9 chunked SCAIL-2 passes, 6 steps
 each) in ~14 minutes.
 
+A later 237-frame test, comparing standard chunked sampling against adding
+`WanAnimatePlus SCAIL_2 TwoPhase Settings` to the same graph: standard
+sampling ran the 4-chunk render in ~447s and ~441s across two runs;
+switching on two-phase sampling brought the same 4-chunk render down to
+~366s (~18% faster), same LoRA stack, same region size. Not a rigorous
+benchmark — one clip, few runs — but consistent across chunks each time.
+
 ## How it works
 
 Same architecture as the rest of the family: the AI step does **not**
@@ -162,11 +169,15 @@ Restart ComfyUI.
 
 ## Workflow
 
-`workflows/finger_window_SCAIL2_public.json` — two-hand gesture tracked on
-a driving clip, region generation through Wan2.1 SCAIL-2, composited back
-with head-drift auto-align. Load your own driving video into the
+`workflows/finger_window_SCAIL2_public_v2.json` — two-hand gesture tracked
+on a driving clip, region generation through Wan2.1 SCAIL-2, composited
+back with head-drift auto-align. v2 adds `WanAnimatePlus SCAIL_2 TwoPhase
+Settings` into the sampling graph — see "Tested on" above for the speed
+difference this made. Load your own driving video into the
 `VHS_LoadVideo` node, and your own `HEAD.png` / `BODY.png` reference
 images into the two `LoadImage` nodes.
+
+`examples/video_example_clean.mp4` — a rendered output sample.
 
 ## tools/CONVERTER.bat (optional)
 
